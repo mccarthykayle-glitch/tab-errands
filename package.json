@@ -1,0 +1,21 @@
+{
+  "name": "tab-errands",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small AI helper that lives in the side panel of Microsoft Edge and Google Chrome.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.js",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}
