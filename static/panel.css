@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f8f5, #161a18);
+  --surface: light-dark(#ffffff, #202623);
+  --ink: light-dark(#1d2622, #e8ede9);
+  --soft: light-dark(#5a675f, #a3b0a8);
+  --line: light-dark(#d5dbd5, #37413b);
+  --accent: light-dark(#1f6b4f, #7fd1ae);
+  --on-accent: light-dark(#ffffff, #10241b);
+  --ask: light-dark(#fff4d6, #3a3118);
+  --ask-line: light-dark(#d9a928, #b98f2a);
+  --bad: light-dark(#a3271c, #ff9d92);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+h1, h2 { margin: 0; line-height: 1.3; }
+h1 { font-size: 15px; flex: 1; white-space: nowrap; }
+h2 { font-size: 16px; }
+a { color: var(--accent); }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+header button { padding: 4px 10px; min-height: 32px; font-size: 13px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+#chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tab-status { margin: 0; padding: 6px 12px; font-size: 13px; color: var(--soft); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#log { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; }
+#welcome { display: grid; gap: 8px; }
+#welcome p { margin: 0 0 6px; color: var(--soft); }
+.example { text-align: left; }
+.user, .reply { white-space: pre-wrap; overflow-wrap: anywhere; }
+.user { align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 12px 12px 2px 12px; background: var(--accent); color: var(--on-accent); }
+.step { font-size: 13px; color: var(--soft); overflow-wrap: anywhere; }
+.step::before { content: "✓ "; color: var(--accent); }
+.notice { font-size: 14px; color: var(--bad); overflow-wrap: anywhere; }
+.card { padding: 12px; border: 1px solid var(--ask-line); border-radius: 10px; background: var(--ask); }
+.card h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.card p { margin: 6px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; font-size: 14px; }
+#working { display: flex; align-items: center; gap: 8px; padding: 0 12px 10px; font-size: 13px; color: var(--soft); }
+#working span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { #working span { animation: none; } }
+#queue { padding: 8px 12px; border-top: 1px solid var(--line); max-height: 30vh; overflow-y: auto; }
+#queue h2 { font-size: 13px; color: var(--soft); }
+#queue ol { margin: 4px 0 0; padding-left: 20px; }
+#queue li div { display: flex; align-items: center; gap: 8px; }
+#queue li span { flex: 1; overflow-wrap: anywhere; }
+#queue button { padding: 2px 8px; min-height: 28px; font-size: 13px; }
+#composer { padding: 10px 12px 12px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+#composer label { font-size: 13px; color: var(--soft); }
+#cost { flex: 1; font-size: 13px; color: var(--soft); }
+textarea, select, input:not([type=checkbox]) { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+textarea { resize: vertical; }
+
+#settings { overflow-y: auto; padding: 14px 16px 24px; }
+#settings ol { padding-left: 20px; }
+#settings-form { display: grid; gap: 6px; margin: 16px 0 24px; }
+#settings-form > label:not(:first-child, .check) { margin-top: 12px; }
+#settings-form .row { justify-content: space-between; }
+.check { display: flex; gap: 8px; align-items: center; }
+.hint { margin: 0; font-size: 13px; color: var(--soft); }
+#settings-error { margin: 4px 0; color: var(--bad); }

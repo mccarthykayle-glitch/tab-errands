@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Tab Errands</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="24" height="24">
+    <h1>Tab Errands</h1>
+    <button id="new-chat" type="button">New chat</button>
+    <button id="open-settings" type="button">Settings</button>
+  </header>
+
+  <main id="chat" hidden>
+    <p id="tab-status" role="status"></p>
+    <div id="log" aria-live="polite">
+      <section id="welcome">
+        <h2>What do you need done?</h2>
+        <p>I can read the page you're on, and I ask before I click, type or open anything.</p>
+        <button type="button" class="example">Explain this page in simple words</button>
+        <button type="button" class="example">List the important dates and amounts on this page</button>
+        <button type="button" class="example">Help me fill in this form</button>
+      </section>
+    </div>
+    <div id="working" hidden><span></span>Working…</div>
+    <section id="queue" aria-label="Waiting in line" hidden>
+      <h2>Next in line</h2>
+      <ol></ol>
+    </section>
+    <form id="composer">
+      <label for="request">Your errand</label>
+      <textarea id="request" rows="3" placeholder="For example: summarise this page"></textarea>
+      <div class="row">
+        <span id="cost"></span>
+        <button id="stop" type="button" hidden>Stop</button>
+        <button id="send" class="primary">Send</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="settings" hidden>
+    <h2>Connect to Claude</h2>
+    <p>Tab Errands uses Claude through an API key, which works like a prepaid card. A Claude Pro plan does not cover this.</p>
+    <p><strong>Cost:</strong> you buy credit from Anthropic, $5 at minimum. Leave auto-reload off there, so your card is not charged again by itself.</p>
+    <ol>
+      <li><a href="https://platform.claude.com/spending/billing" target="_blank" rel="noreferrer">Buy credit on the Billing page</a>.</li>
+      <li><a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noreferrer">Open the API keys page</a> and click Create key. For Scope, pick a workspace.</li>
+      <li>Copy the key and paste it below.</li>
+    </ol>
+    <form id="settings-form">
+      <label for="api-key">API key</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      <label class="check"><input id="remember" type="checkbox"> Remember it on this computer</label>
+      <p class="hint">Leave this off on a shared computer. The key is stored in this browser and sent only to Anthropic.</p>
+
+      <label for="model">Claude model</label>
+      <select id="model"></select>
+      <p id="model-note" class="hint"></p>
+
+      <label for="cost-pause">Ask me before a chat goes past</label>
+      <select id="cost-pause">
+        <option value="0.1">$0.10</option>
+        <option value="0.5">$0.50</option>
+        <option value="2">$2.00</option>
+      </select>
+
+      <p id="settings-error" role="alert"></p>
+      <div class="row">
+        <button id="forget" type="button">Delete my key</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+    <h2>What gets sent</h2>
+    <p>When you ask about a page, its text goes to Anthropic so Claude can answer. Avoid using this on pages with private medical, banking or work information. Tab Errands has no tracking and its author receives nothing.</p>
+    <p class="hint">Claude can make mistakes, so check anything important. Tab Errands is an independent project and is not made or endorsed by Anthropic.</p>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
